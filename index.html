@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            box-sizing: border-box;
+           
+        }
+        body{
+            background: linear-gradient(150deg, rgb(17, 120, 236), rgb(150, 9, 245),rgb(51, 9, 243));
+            
+            text-align: center;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+        }
+        .background_body{
+            z-index: -1;
+            position: relative;
+            
+            
+        }
+        .background_body img{
+            width:1px;
+            height:1px;
+        
+            
+            
+        }
+        .screen{
+            width:100%;
+            height:950px;
+            background: rgba( 0 ,0,0, 0.4);
+          
+            
+            
+            position: relative;
+        }
+        .card_head{
+            width:1600px;
+            height:140px;
+            margin-left: 70px;
+            border-radius: 10px;
+            margin-top: -930px;
+            z-index: 1;
+            position: relative;
+
+            background: rgba( 0 ,0,0, 0.5);
+            box-shadow: rgb(226, 227, 228) 0 5px 20px;
+            display: flex;
+            
+            
+
+        }
+        .logo{
+            width:300px;
+            height:80%;
+            background: linear-gradient(100deg, rgb(150, 4, 235), rgb(0, 194, 243), rgb(197, 21, 130));
+            border-radius:10px ;
+            border: 2px solid #fff;
+            margin-top: 15px;
+            margin-left: 20px;
+            text-align: center;
+            
+            
+
+        }
+        .logo h1{
+            color:white;
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: 50px;
+            margin-top: 20px;
+            margin-left: -50px;
+        }
+        .logo h2{
+            color:gold;
+            font-size: 40px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin-top: -60px;
+            margin-left: 170px;
+            transform: rotate(-10deg);
+
+        }
+        .left{
+            width:600px;
+            height:110px;
+            background:rgba(39, 31, 31, 0.4);
+            margin-top: 15px;
+            margin-left: 15px;
+            border-radius: 5px;
+            display: flex;
+            
+            box-shadow: rgb(22, 173, 211) 0 3px 15px;
+        
+
+        }
+        .color{
+            width:160px;
+            height:70px;
+            
+            margin-top: 20px;
+            margin-left: 20px;
+            border-radius: 50%;
+
+        }
+        .color_btn{
+            width:70px;
+            height:70px;
+            
+            border-radius: 50%;
+            border: 4px solid #fff;
+            background: linear-gradient(150deg, rgb(85, 26, 26), rgb(240, 17, 10), rgb(6, 230, 230));
+            transition: 0.3s;
+            
+        }
+        .color_btn:hover{
+            transform: scale(1.2);
+        }
+        .color_btn i{
+            font-size: 30px;
+            color:white;
+            transition: 0.4s;
+        }
+        .color_btn i:hover {
+            transform: rotate(-360deg);
+        }
+        .color p{
+            color:#fff;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+        }
+        .color_body{
+            width:200px;
+            height:40px;
+            background:rgba( 0 ,0,0, 0.4);
+            margin-left: -40px;
+            margin-top: 30px;
+            border-radius: 4px;
+            box-shadow: rgb(197, 21, 130) 0 4px 15px;
+            display: flex;
+            transition: all 0.3s ease;
+        }
+        .color_body button{
+            width:38px;
+            height:38px;
+            margin: 5px;
+            margin-top: 2px;
+            border: none;
+            border-radius: 3px;
+            box-shadow: rgb(0, 194, 243) 0 2px 15px;
+            background: rgba( 0 ,0,0, 0.4);
+            
+          
+            
+        }
+        .color_body button img{
+            width:100%;
+            height:100%;
+            transition: 0.5s;
+        }
+        .color_body button p{
+            color:white;
+
+        }
+        .color_body button:hover img{
+            width:400px;
+            height:400px;
+            margin-top: 60px;
+            margin-left: 140px;
+        }
+        .color_body.hidecolor_body{
+            visibility: hidden;
+            opacity: 0;
+            
+            margin-top: 20px;
+            
+        }
+        .thong_tin{
+            width:200px;
+            height:70px;
+            margin-top: 25px;
+            border-radius: 10px;
+            background: rgba( 0 ,0,0, 0.4);
+            box-shadow: rgb(0, 194, 243) 0 4px 15px;
+            
+            
+        }
+        .btn_thong_tin{
+            width:70px;
+            height:70px;
+            border-radius: 50%;
+            border:4px solid #fff;
+            
+            background: linear-gradient(159deg, rgb(4, 118, 248), rgb(197, 8, 235), rgb(192, 9, 9));
+            cursor: pointer;
+            transition: 0.3s;
+
+
+        }
+        .btn_thong_tin i{
+            color:white;
+            font-size: 40px;
+
+        }
+        .btn_thong_tin:hover {
+            transform: scale(1.2);
+           
+        }
+        .thong_tin p{
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            color:white;
+            margin-top: -4px;
+        }
+        .thong_tin_body{
+            width:500px;
+            height:600px;
+            background:rgba(39, 31, 31, 0.4);
+            display: flex;
+            margin-top: 40px;
+            margin-left: 300px;
+            border-radius: 20px;
+            box-shadow: rgb(0, 194, 243) 0 4px 15px;
+            transition: all 0.6s ease;
+            overflow: hidden;
+
+        }
+        .make_by h4{
+            color:white;
+            font-size:20px ;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        .avata_hungHoshino{
+            width:100px;
+            height:100px;
+            display: flex;
+            overflow: hidden;
+            border-radius: 50%;
+            border: 3px solid cyan;
+            margin-left: 200px;
+            margin-top: 20px;
+        }
+        .link_show p{
+            color:cyan;
+            margin:5px ;
+            margin-left: -30px;
+        
+        }
+        .link_tiktok a{
+            font-size: 20px;
+            color:white;            
+            display: flex;
+            
+            margin-top: -50px;
+            margin-left: 270px;
+            text-decoration: white;
+            border-radius: 50%;
+            
+        }
+        .link_discord a{
+            font-size: 20px;
+            color:white;            
+            display: flex;
+            
+            margin-top: 6px;
+            margin-left: 274px;
+            text-decoration: white;
+            border-radius: 50%;
+        }
+        .time_done{
+            display: flex;
+        }
+        .time_done h2{
+            display: inline;
+            color:rgb(185, 224, 12);
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin-top: 20px;
+            
+        }
+        .time_done h3{
+             display: inline;
+            color:rgb(27, 214, 83);
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin-top: 20px;
+            font-size: 25px;
+            
+        }
+        .coment p{
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: 20px;
+            margin-top: 40px;
+
+        }
+        .coment h4{
+            font-size: 15px;
+            margin-top: 40px;
+            color:aqua
+        }
+        .coment h1{
+            color:azure;
+            margin-top: 50px;
+        }
+        .thong_tin_body.hide_thong_tin_body{
+            visibility: hidden;
+            opacity: 0;
+            margin-top: -200px;
+        }
+        .tac_gia{
+            width:70px;
+            height:70px;
+           
+            margin-top: 25px;
+            margin-left: 60px;
+        }
+        .avata_tacgia{
+            width:100%;
+            height:100%;
+            border-radius: 50%;
+            background: linear-gradient(150deg, rgb(77, 2, 2) ,grey);
+        }
+        .avata_tacgia img{
+            width:100%;
+            height:100%;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: rgb(0, 194, 243) 0 5px 10px;
+            transition: 0.4s;
+
+        }
+        .tac_gia p{
+            color:white;
+            margin-top: -5px;
+        }
+        .avata_tacgia img:hover{
+            transform: scale(2);
+        }
+        .timer{
+            color:white;
+        }
+        .timer{
+            width:600px;
+            height:90px;
+            background: rgba(39, 31, 31, 0.4);
+            box-shadow: rgb(0, 194, 243) 0 4px 20px;
+            margin-top:-90px;
+            margin-left: 20px;
+            border-radius: 20px;
+            
+            
+        }
+        .add_self{
+            width:70px;
+            height:70px;
+            
+            margin-top:40px;
+            margin-left: 150px
+
+        }   
+        .btn_add_seft{
+            width:100%;
+            height:100%;
+            border: solid 2px #fff;
+            border-radius: 50%;
+            background: linear-gradient(150deg, rgb(235, 6, 120), rgb(209, 37, 195), rgb(161, 8, 231));
+            transition: 0.5s;
+            margin-left: -100px;
+
+            
+        }   
+        .btn_add_seft:hover{
+            transform: scale(1.2);
+        }  
+        .btn_add_seft i{
+            font-size: 30px;
+            color:white;
+
+        }           
+        .add_self{
+            color:white;
+            font-size: 10px;
+        } 
+        .add_self p{
+            margin-left: -100px;
+        }    
+        .add_yourself{
+            width:400px;
+            height:30px;
+            background: rgba( 0 ,0,0, 0.4);
+            box-shadow: rgb(0, 194, 243) 0 4px 15px;
+            border-radius: 4px;
+            margin-top: 40px;
+            margin-left: 300px;
+        }      
+        .add_yourself.hideadd_yourself{
+            visibility: hidden;
+            opacity: 0;
+            margin-top: -60px;
+        }   
+        .aspal a i{
+            font-size: 70px;
+            color:aqua;
+            display: flex;
+            margin-top: -70px;
+            border-radius: 50%;
+            text-decoration: none;
+           
+           
+            margin-left: 220px;
+            transition: 0.4s;
+        }  
+        .aspal a i:hover{
+            transform: scale(1.2);
+            margin-left:248px;
+        }     
+        .aspal p{
+            color:white;
+            font-size: 10px;
+            margin-left: -70px;
+
+        }  
+        .timer1{
+            color:white;
+            font-size: 30px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin-top: -80px;
+            margin-left: 350px;
+            
+        }  
+        .chu_thich{
+            width:300px;
+            height:20px;
+            display: flex;
+            margin-top: 30px;
+            margin-left: 30px;
+        }
+        .chu_thich h2{
+            color:orangered;
+            font-size: 20px;
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        .chu_thich i{
+            color:white;
+            background: rgb(36, 29, 29);
+            width:30px;
+            height:30px;
+            font-size: 20px;
+            border-radius: 50%;
+            margin-top: -4px;
+            margin-left: 10px;
+            box-shadow: rgb(0, 194, 243) 0 2px 15px;
+        }
+        .chu_thich p{
+            font-size: 15px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            color:white;
+            margin-left: 15px;
+            margin-top: 4px;
+        }
+        .card_content{
+            width:1400px;
+            height:700px;
+            background: rgba( 0 ,0,0, 0.5);
+            display: flex;
+            margin-left: 140px;
+            margin-top: 20px;
+            border-radius: 20px;
+            box-shadow: rgb(0, 194, 243) 0 5px 20px;
+           
+        }
+        .card_content p{
+            color:rgb(70, 54, 54);
+            font-size: 30px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin-top:20px ;
+            margin-left: 30px;
+        }
+        .card_search{
+            width:600px;
+            height:40px;
+           
+            margin-top: 20px;
+            margin-left: -840px;
+            display: flex;  
+            z-index: 0;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+        .card_search input{
+            width:100%;
+            height:40px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            box-sizing: border-box;
+            box-shadow: rgb(150, 4, 235) 0 3px 15px;
+            color:white;
+            background: black;
+            font-size: 20px;
+        }
+        .card_search input:placeholder-shown{
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            display: flex;
+            padding-left: 20px;
+            color:white;
+    
+        }
+        .card_search button{
+            width:40px;
+            height:40px;
+            border: none;
+            border-radius: 4px;
+            top:0;
+            right:0;
+            margin-left: -20px;
+            background: linear-gradient(150deg, rgb(4, 189, 196) , rgb(190, 2, 207));
+            transition: 0.3s;
+            
+
+        }
+        .card_search button i{
+            font-family: white;
+            font-size: 20px;
+            color:white;
+        }
+        .card_search button:hover{
+            transform: scale(1.1);
+        }
+        .card_search.hide_card_search{
+            width:40px;
+        }
+        .card_viewer{
+            width:1240px;
+            height:560px;
+            background: rgba( 0 ,0,0, 0.5);
+            margin-top: 100px;
+            margin-left: -300px;
+            border-radius: 20px;
+            
+            box-shadow: rgb(193, 239, 250) 0 4px 15px;
+            
+
+        }
+        .card_member1{
+            width:200px;
+            height:250px;
+            background: white;
+            overflow: hidden;
+            margin-top: 30px;
+            margin-left: 30px;
+            border-radius: 6px;
+            background: black;
+            box-shadow: rgb(0, 194, 243) 0 4px 14px;
+            
+
+        }
+        .vi_tri{
+            width:60px;
+            height:20px;
+            background: gold;
+            margin-left: 150px;
+            border-radius: 20px;
+            color:black;
+            text-align: center;
+            box-shadow: rgb(241, 71, 4) 0 2px 15px;
+
+            
+        }
+        .vi_tri h1{
+            font-size: 20px;
+        }
+        .avata_memeber{
+            width:100px;
+            height:100px;
+            
+            margin-left: 55px;
+        }
+         .avata_memeber img{
+            width:60px;
+            height:60px;
+            border-radius: 50%;
+            border: 2px solid cyan;
+            transition: 0.5s;
+
+         }
+        .avata_memeber img.openimg1{
+            width:200px;
+            height:250px;
+            border: none;
+            border-radius: 1px;
+            margin-top: -20px;
+            margin-left: -55px;
+           
+
+        }
+        .avata_memeber h1{
+            font-size: 20px;
+            color:white;
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        .link_tiktok_memeber1{
+            display: flex;          
+        }
+        .link_tiktok_memeber1 p{
+            font-size: 20px;
+            color:white;
+            
+            margin-left: 10px;
+            
+        }
+        .link_tiktok_memeber1 i{
+            font-size: 20px;
+            color:white;
+            margin-top: 20px;
+            margin-left: 14px;
+            width:30px;
+            height:30px;
+            border: 2px solid #fff;
+            border-radius: 4px;
+            transition: 0.4s;
+            
+        }
+        .link_tiktok_memeber1 i:hover{
+            transform: scale(1.2);
+        }
+        .btn_timhieu_chitiet{
+            width:170px;
+            height:40px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(140deg, rgb(6, 104, 233), rgb(196, 6, 243));
+            transition: 0.4s;
+            transition: all ease 0.5s;
+            cursor: pointer;
+        }
+        .btn_timhieu_chitiet p{
+            font-size: 20px;
+            color:white;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        
+            margin-left: -2px;
+            margin-top: -2px;
+            
+        }
+        .btn_timhieu_chitiet:hover{
+            transform: scale(1.2);
+        }
+        .btn_timhieu_chitiet.hide_btn_timhieu_chitiet{
+            visibility: hidden;
+            opacity: 0;
+        }
+        .link_tiktok_memeber1.hidelinktiktok{
+            visibility: hidden;
+            opacity: 0;
+        }
+        .timhieuchitiet_card_1{
+            width: 2000px;
+            height:1000px;
+            background: rgba(51, 50, 50, 0.822)   ;
+            margin-top: -980px;
+            position: relative;
+            z-index: 2;
+            transition: all 0.5s ease;
+            display: flex   ;
+            
+        }
+        .timhieuchitiet_card_1_body{
+            width:500px;
+            height:600px;
+            background: rgba( 0 ,0,0, 0.4);
+            margin-left: 550px;
+            margin-top: 200px;
+        
+            border-radius: 20px;
+            box-shadow: rgb(0, 194, 243) 0 5px 20px;
+
+        }
+        .close_timhieu_chitiet{
+            width:40px;
+            height:40px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(150deg, rgb(216, 24, 24), rgb(112, 14, 14));
+            color:white;
+            margin-left: 450px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .close_timhieu_chitiet:hover{
+            transform: scale(1.1);
+        }
+        .close_timhieu_chitiet i{
+            font-size: 20px;
+
+        }
+        .avata_memeber1 img{
+            width:100px;
+            height:100px;
+            border-radius: 50%;
+
+        }
+        .avata_memeber1 h1{
+            color:white;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        .gioithieu{
+            width:20%;
+            height:37%;
+            background:rgba(51, 50, 50, 0.822);
+            margin-top: 400px;
+            margin-left: -450px;
+            border-radius: 10px;
+            box-shadow: rgb(214, 220, 221) 0 1px 20px;
+            display: grid;
+            color:aqua;
+            
+        }
+        
+        .gioithieu p{
+            font-size: 30px;
+            color:rgb(175, 11, 216);
+            
+
+
+        }
+        .timhieuchitiet_card_1.hide_img1_mai{
+            visibility: hidden;
+            opacity: 0;
+        }
+
+    </style>
+</head>
+<body>
+    <div class = "background_body">
+        
+        
+        <div class = "screen"></div>
+    </div>
+    <div class = "card_head">
+        
+        <div class = "left">
+            <div class = "color">
+                <button class = "color_btn">
+                    <i class='bx bxs-palette' ></i>
+                </button>
+                <p>Đổi nền</p>
+                <div class = "color_body hidecolor_body">
+                    <button class = "light" onclick="Maunen('linear-gradient(140deg, #DC143C,#A52A2A, #FF1493)', 'white')">
+                        <img src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYuWNneG7KGKWO05dN6TO7-6k1x4H8afgjb8NAbsruxA&s=10">
+                    </button>
+                    <button class = "dark" onclick="Maunen('linear-gradient(150deg, #228B22,#FF4500, #00FF7F)', 'white')">
+                        <img src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwVyVNhVzQQ7RulQT28Eiv_iHyWbmZ_aQHw16UJnSNgw&s=10">
+                    </button>
+                    <button class = "galaxy" onclick = "Maunen('')">
+                        <p>Đặt lại</p>
+                    </button>
+                </div>
+            </div>
+            <div class = "thong_tin">
+                <button class = "btn_thong_tin">
+                    <i class='bx bx-comment-detail' ></i>
+                </button>
+                <p>Thông tin web</p>
+                <div class = "thong_tin_body hide_thong_tin_body">
+                    <div class = "make_by">
+                        <h4>Được tạo bởi: Hùng hoshino</h4>
+                        <div class = "avata_hungHoshino">
+                            
+                            <img src = "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/d422861fded188c320f1690012ef5811~tplv-tiktokx-cropcenter:720:720.jpeg?dr=14579&refresh_token=99f6ad37&x-expires=1795766400&x-signature=Gb%2FNyUS32c7HsMFCJ%2FNunLjtdBc%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=my3" alt = "avata">
+                        </div>
+                        <div class = "link_show">
+                            <p>Nick tiktok</p>
+                            <p>Nick discord</p>
+                            <div class = "link_tiktok">
+                                <a href = "https://www.tiktok.com/@hungvetranh14"><i class='bx bxl-tiktok' ></i></a>
+                            </div>
+                            <div class ="link_discord">
+                                <a href = "https://discord.com/channels/@me"><i class='bx bxl-discord-alt' ></i></a>
+                            </div>
+                            
+                            
+                        </div>
+                        <div class  ="time_done">
+                            <h2>Lên ý tưởng vào ngày : 25/11/2026</h2>
+                            <h3>Hoàn thành vào ngày 26/11/2026</h3>
+                        </div>
+                        <div class = "coment">
+                            <p>Ý nghĩa của trang web này là giúp mọi người có thể tìm hiểu thông tin của những người khác 
+                                trên các trạng mạng xã hội, gắn kết người dùng, kết bạn và chia sẻ thông tin
+                            </p>
+                            <h4>Mọi người có thể vào nick tiktok của hùng Hoshino để thêm trang mạng xã hội của mình vào webside này</h4>
+
+                            <h1>Hãy tạo một cộng đồng đoàn kết !</h1>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class = "tac_gia">
+                <div class = "avata_tacgia">
+                    <img src = "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/d422861fded188c320f1690012ef5811~tplv-tiktokx-cropcenter:720:720.jpeg?dr=14579&refresh_token=99f6ad37&x-expires=1795766400&x-signature=Gb%2FNyUS32c7HsMFCJ%2FNunLjtdBc%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=my3" alt = "avata">
+
+                </div>
+                <p>Người làm</p>
+                <div class = "add_yourself hideadd_yourself">
+                    <p>nhắn tin với nick Hùng Hoshino để thêm bản thân vào</p>
+                </div>
+            </div>
+        </div>
+        <div class = "logo">
+            <h1>Review</h1>
+            <h2>𝕋𝕫</h2>
+        </div>
+        <div class = "right">
+            <div class = "add_self">
+                <button class = "btn_add_seft "   >
+                    <a href = "https://www.tiktok.com/@hungvetranh14">
+                        <i class='bx bx-layer-plus'></i>
+                    </a>
+                </button>
+                <p>Thêm bản thân</p>
+            </div>
+
+            <div class = "aspal">
+                <a href = "https://hunghoshino.github.io/hedieuhanh_aspal1">
+                    <i class='bx bxs-invader' ></i></a>
+                <p>Hệ điều hành Aspal</p>
+            </div>
+
+            <div class = "timer1">
+                <div id = 'gio'>00:00:00</div>
+                <div id = 'ngay'> Thứ 0 00/00/00</div>
+
+            </div>
+        </div>
+
+
+    </div>
+    <div class = "chu_thich">
+        <h2>Chú thích:</h2>
+        <i class='bx bx-search-alt'></i>
+        
+         <p>Tìm hiểu chi tiết</p>
+    </div>
+    <div class = "card_content">
+        <p>Những người được thêm vào</p>
+        <div class = "card_viewer">
+            <div class = "card_member1">
+                <div class = "vi_tri">
+                    <h1>1st</h1>
+                </div>
+                <div class = "avata_memeber">
+                    <img src = "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/e92ea0a82cef6a50d7f72ce327289e8e~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&amp;refresh_token=e9d72ba4&amp;x-expires=1795842000&amp;x-signature=nKMiMbAwYmAyjxznvVcLc60B6lw%3D&amp;t=4d5b0474&amp;ps=13740610&amp;shp=a5d48078&amp;shcp=81f88b70&amp;idc=my2">
+                    <h1>lm_16109</h1>
+                </div>
+                <div class = "link_tiktok_memeber1">
+                    <p>Nick tiktok:</p>
+                    <a href = "https://www.tiktok.com/@lm_16109"><i class='bx bxl-tiktok'></i></a>
+                </div>
+                <div class = "timhieu_chitiet">
+                    <button class = "btn_timhieu_chitiet">
+                        <p>Tìm hiểu chi tiết</p>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+        <div class = "card_search hide_card_search">
+            <input class = "input_search" type="text" placeholder="Search tên người dùng">
+            <button class ="btn_search">
+                <i class='bx bx-search' ></i>
+            </button>
+        </div>
+       
+    </div>
+    <div class = "timhieuchitiet_card_1 hide_img1_mai">
+        <div class = "timhieuchitiet_card_1_body">
+            <button class = "close_timhieu_chitiet">
+                <i class='bx bx-x' ></i>
+            </button>
+            <div class = "avata_memeber1">
+                    <img src = "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/e92ea0a82cef6a50d7f72ce327289e8e~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&amp;refresh_token=e9d72ba4&amp;x-expires=1795842000&amp;x-signature=nKMiMbAwYmAyjxznvVcLc60B6lw%3D&amp;t=4d5b0474&amp;ps=13740610&amp;shp=a5d48078&amp;shcp=81f88b70&amp;idc=my2">
+                    <h1>lm_16109</h1>
+                </div>
+            </div>
+            <div class = "gioithieu">
+                <p>Đây là Mai</p>
+                
+
+                <h4>Giới tính: Nữ</h4>
+                <h3>Tuổi: 17</h3>
+                <p>Cá tính: Lúc nắng lúc mưa</p>
+                <h3>sở thích: Chơi rubik , cũng thích chơi cầu lông</h3>
+                <h2>Quê quán : Việt Nam , Thanh Hóa</h2>
+            </div>
+        </div> 
+    <script>
+        var btn_open_color = document.querySelector('.color_btn')   
+        var addself = document.querySelector('.add_yourself ')
+        var btn_open_add_self = document.querySelector('.btn_add_seft')
+        var color = document.querySelector('.color_body')
+        var btn1 = document.querySelector('.light')
+        var btn2 = document.querySelector(".dark")
+        var btn3 = document.querySelector(".galaxy")
+        var bgImg = document.querySelector('.background_body img');
+        var body_thongtin = document.querySelector('.thong_tin_body')
+        var btn_open_thongtin = document.querySelector('.btn_thong_tin')
+        var card_search = document.querySelector('.card_search')
+        var btn_open_card_search = document.querySelector('.btn_search')
+        var btn_timhieu_chitiet = document.querySelector('.btn_timhieu_chitiet')
+        var img_avata1 = document.querySelector('.avata_memeber img')
+        var link_titokimg1 = document.querySelector('.link_tiktok_memeber1')
+        var img1_mai_timhieuchitet = document.querySelector('.timhieuchitiet_card_1')
+        var open_img_mai = document.querySelector('.btn_timhieu_chitiet')
+        var close_img_mai = document.querySelector('.close_timhieu_chitiet')
+        
+        
+        function Maunen(nenMau, nenChu){
+            document.body.style.background = nenMau;
+            document.getElementById("title").style.color = nenChu
+        }
+        function open1(){
+            color.classList.toggle('hidecolor_body')
+        }
+        btn_open_color.addEventListener('click', open1)
+        function open2(){
+            body_thongtin.classList.toggle('hide_thong_tin_body')
+        }
+        btn_open_thongtin.addEventListener('click', open2)
+        function open3(){
+            addself.classList.toggle('hideadd_yourself')
+        }
+        btn_open_add_self.addEventListener('click', open3)
+        function open4(){
+            card_search.classList.toggle('hide_card_search')
+        }
+        btn_open_card_search.addEventListener('click', open4)
+        function openimg_mai(){
+            img_avata1.classList.toggle('openimg1')
+            btn_timhieu_chitiet.classList.toggle('hide_btn_timhieu_chitiet')
+            link_titokimg1.classList.toggle('hidelinktiktok')
+        }
+        img_avata1.addEventListener('click', openimg_mai)
+        function open_tim_mai(){
+            img1_mai_timhieuchitet.classList.toggle('hide_img1_mai')
+        }
+        open_img_mai.addEventListener('click', open_tim_mai)
+        function close_img_mai_chitiet(){
+            img1_mai_timhieuchitet.classList.toggle('hide_img1_mai')
+        }
+        close_img_mai.addEventListener('click', close_img_mai_chitiet)
+        function capnhatthoigian(){ 
+            const now = new Date()
+            const gio = String(now.getHours()).padStart(2 , '0');
+            const phut = String(now.getMinutes()).padStart(2, '0')
+            const giay = String(now.getSeconds()).padStart(2, '0')
+            const thu = String(now.getDay())
+
+            const ngay= String(now.getDate()).padStart(2, '0')
+            const thang = String(now.getMonth() + 1).padStart(2, '0')
+            const nam = now.getFullYear()
+
+            document.getElementById('gio').textContent = `${gio}:${phut}:${giay}`
+            document.getElementById('ngay').textContent = `Thứ ${thu}: ${ngay}/${thang}/${nam}`
+        }
+        capnhatthoigian()
+        setInterval(capnhatthoigian, 1000)
+    </script>
+    
+</body>
+</html>
